@@ -1,0 +1,46 @@
+# Base Class
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def details(self):
+        return f"Name: {self.name}, Age: {self.age}"
+
+
+# Subclass of Person
+class Student(Person):
+    def __init__(self, name, age, grade):
+        super().__init__(name, age)   # Call Person constructor
+        self.grade = grade
+
+    def details(self):
+        base_details = super().details()   # Call Person details()
+        return f"{base_details}, Grade: {self.grade}"
+
+
+# Subclass of Student (Multi-Level Inheritance)
+class CollegeStudent(Student):
+    def __init__(self, name, age, grade, department):
+        super().__init__(name, age, grade)  # Call Student constructor
+        self.department = department
+
+    def details(self):
+        base_details = super().details()   # Call Student details()
+        return f"{base_details}, Department: {self.department}"
+
+
+# ------- Demonstration ---------
+
+# Object of Person
+p = Person("Rahul", 40)
+print("Person Details:", p.details())
+
+# Object of Student
+s = Student("Anu", 16, "10th")
+print("Student Details:", s.details())
+
+# Object of CollegeStudent
+c = CollegeStudent("David", 20, "2nd Year", "Computer Science")
+print("College Student Details:", c.details())
+
